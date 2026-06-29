@@ -157,6 +157,16 @@ Investment Report
 - Declining market share
 - Execution risks
 
+## Future Improvements
+
+- Integrate live financial market APIs (e.g., Yahoo Finance or Alpha Vantage) for real-time financial data.
+- Include financial ratios such as P/E, EPS, revenue growth, and debt-to-equity in the analysis.
+- Add historical stock price charts and trend visualizations.
+- Export investment reports as PDF files.
+- Cache previous analyses to reduce API calls and improve response time.
+- Improve confidence score calculation using quantitative financial metrics instead of relying solely on LLM output.
+- Add user authentication and report history.
+
 ## LLM Used
 
 **Provider:** Google Gemini
