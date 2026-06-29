@@ -1,36 +1,167 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# AI Investment Research Agent
 
-## Getting Started
+🌐 **Live Demo:** https://ai-investment-agent-delta.vercel.app/  
+📂 **GitHub Repository:** https://github.com/Sahasra2006/ai-investment-agent
 
-First, run the development server:
+## Overview
+AI Investment Research Agent is an AI-powered web application that analyzes companies and generates investment recommendations using Google Gemini 2.5 Flash and LangGraph.js. Users simply enter a company name, and the application returns a detailed AI-generated investment report containing the stock ticker, recommendation, confidence score, strengths, risks, and investment summary.
+
+## Tech Stack
+- Next.js 15 (App Router)
+- TypeScript
+- Tailwind CSS
+- LangGraph.js
+- LangChain.js
+- Google Gemini 2.5 Flash
+- Zod
+- dotenv
+
+## Features
+- AI-powered company research
+- LangGraph workflow orchestration
+- Investment recommendation
+- AI-generated confidence score
+- Company strengths and risks analysis
+- Responsive UI
+- Next.js API Routes
+
+## How to Run
+
+### Clone the repository
+
+```bash
+git clone https://github.com/Sahasra2006/ai-investment-agent.git
+cd ai-investment-agent
+```
+
+### Install dependencies
+
+```bash
+npm install
+```
+
+### Create `.env.local`
+
+```env
+GEMINI_API_KEY=YOUR_GEMINI_API_KEY
+```
+
+### Start the application
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+```
+Open **http://localhost:3000**
+
+## How It Works
+1. User enters a company name.
+2. Frontend sends a request to `/api/research`.
+3. LangGraph executes the workflow.
+4. Research Node gathers company information using Google Gemini.
+5. Investment Board Node evaluates the research.
+6. The application returns:
+   - Company Name
+   - Stock Ticker
+   - Recommendation
+   - Confidence Score
+   - Strengths
+   - Risks
+   - Investment Summary
+7. Results are displayed on the dashboard.
+
+## Project Architecture
+
+```
+User
+   │
+   ▼
+Next.js Frontend
+   │
+   ▼
+API Route
+   │
+   ▼
+LangGraph
+   │
+   ├── Research Node
+   └── Investment Board Node
+   │
+   ▼
+Google Gemini 2.5 Flash
+   │
+   ▼
+Investment Report
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Key Decisions & Trade-offs
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Decisions
+- Used LangGraph.js to create a modular AI workflow.
+- Used Google Gemini 2.5 Flash for fast AI inference.
+- Built the frontend with Next.js App Router.
+- Used Tailwind CSS for a clean responsive interface.
+- Used TypeScript for better maintainability.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Trade-offs
+- Analysis is generated using an LLM rather than live financial APIs.
+- Confidence scores are AI-generated estimates.
+- Free-tier Gemini API has request limits.
 
-## Learn More
+## Example Runs
 
-To learn more about Next.js, take a look at the following resources:
+### Apple
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+**Recommendation:** INVEST
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+**Confidence:** 95%
 
-## Deploy on Vercel
+**Strengths**
+- Strong ecosystem
+- Excellent financial performance
+- High customer loyalty
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+**Risks**
+- Regulatory pressure
+- Premium pricing
+- Dependence on iPhone revenue
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Microsoft
+
+**Recommendation:** INVEST
+
+**Confidence:** 94%
+
+**Strengths**
+- Cloud leadership
+- Strong AI investments
+- Diversified business
+
+**Risks**
+- Regulatory challenges
+- Cloud competition
+- Infrastructure costs
+
+### Intel
+
+**Recommendation:** PASS
+
+**Confidence:** 80%
+
+**Strengths**
+- Semiconductor expertise
+- Manufacturing expansion
+- Enterprise partnerships
+
+**Risks**
+- Strong competition
+- Declining market share
+- Execution risks
+
+## LLM Used
+
+**Provider:** Google Gemini
+**Model:** Gemini 2.5 Flash
+Google Gemini is integrated through LangChain.js and LangGraph.js to perform company research and generate investment recommendations.
+
+## Author
+**Sahasra Pottabathina**
